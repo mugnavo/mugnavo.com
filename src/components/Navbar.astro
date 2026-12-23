@@ -13,7 +13,6 @@ const menuItems = [...navItems, { href: "/contact/", label: "Start a project" }]
 const isActive = (href: string) => Astro.url.pathname.startsWith(href);
 ---
 
-{/* Transparent at the top so the homepage drawing shows through; solid once scrolling */}
 <header
   data-navbar
   class="sticky top-0 z-50 h-(--header-height) border-b border-transparent transition duration-300 ease-in-out data-hidden:-translate-y-full data-scrolled:border-guide data-scrolled:bg-ink/85 data-scrolled:backdrop-blur-xl"
@@ -101,8 +100,7 @@ const isActive = (href: string) => Astro.url.pathname.startsWith(href);
   const TOP_THRESHOLD = 200;
   const DIRECTION_THRESHOLD = 8;
 
-  // The client router swaps the page without reloading it, so bind to each new page's elements and
-  // drop the previous page's listeners before the swap
+  // The client router swaps pages without a reload, so listeners must be rebound for each one
   document.addEventListener("astro:page-load", () => {
     const header = document.querySelector<HTMLElement>("[data-navbar]");
     const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");

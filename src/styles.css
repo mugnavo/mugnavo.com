@@ -6,14 +6,12 @@
   color-scheme: dark;
   --header-height: 5.5rem;
 
-  /* Core palette */
   --ink: #000000;
   --chalk: #e8e6e0;
   --dim: #7c7a74;
   --gold: #ebd27a;
   --guide: rgb(232 230 224 / 0.13);
   --guide-strong: rgb(232 230 224 / 0.3);
-  /* Raised panels over the page, like the mobile menu */
   --surface: oklch(0.14 0 0);
 }
 
@@ -40,7 +38,6 @@
   }
 }
 
-/* Archivo's width axis carries the hierarchy: expanded for display, condensed for annotation */
 @utility type-wide {
   font-stretch: 125%;
   letter-spacing: -0.035em;
@@ -51,7 +48,6 @@
   letter-spacing: 0.01em;
 }
 
-/* Homepage load: guides settle, the mark is traced, then copy arrives and the gold runs */
 .hero-guides {
   animation: hero-fade 1.4s ease-out 0.1s both;
 }
@@ -123,8 +119,8 @@ code::after {
   }
   html {
     @apply font-sans;
-    /* Grow everything sized in rem on large desktops: 16px at 1440 wide, 18px at 1920, capped at
-       20px. Expressed relative to the browser default so a user's text-size preference still applies. */
+    /* 16px at 1440 wide, 18px at 1920, capped at 20px; relative units keep the user's text-size
+       preference working */
     font-size: clamp(100%, 0.4167vw + 0.625rem, 125%);
   }
   body {
@@ -144,7 +140,6 @@ code::after {
   }
 }
 
-/* Keep the page still behind the open mobile menu */
 html:has(dialog[open]) {
   overflow: hidden;
 }

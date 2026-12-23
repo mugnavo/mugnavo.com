@@ -3,8 +3,7 @@ import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { renderOgImage } from "#/lib/og.ts";
 import { formatPostDate, getPostsNewestFirst } from "#/lib/posts.ts";
 
-// Social preview images, rendered at build time. Pages point at theirs through BaseLayout's
-// `image` prop; anything without one uses /og/default.png.
+// Pages point at these through BaseLayout's `image` prop
 export const getStaticPaths = (async () => {
   const posts = await getPostsNewestFirst();
   return [

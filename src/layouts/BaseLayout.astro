@@ -21,14 +21,10 @@ import "#/styles.css";
 interface Props {
   title?: string;
   description?: string;
-  /** Site-relative or absolute URL for social previews, usually one rendered under /og/ */
   image?: string;
   author?: string;
-  /** Marks the page as an article for social previews, like a blog post */
   article?: { publishedTime: Date; modifiedTime?: Date };
-  /** Page-level JSON-LD, emitted alongside the site-wide organization and website graph */
   structuredData?: WithContext<Thing>;
-  /** For pages that shouldn't be indexed or canonicalized, like the 404 page */
   noindex?: boolean;
 }
 
@@ -89,7 +85,6 @@ const siteStructuredData = {
       <link rel="canonical" href={canonicalUrl} />
     )}
 
-    {/* Open Graph */}
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:type" content={article ? "article" : "website"} />
     {article && (
@@ -106,7 +101,6 @@ const siteStructuredData = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={title} />
 
-    {/* Twitter Card */}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />

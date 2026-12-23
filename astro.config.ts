@@ -10,7 +10,6 @@ export default defineConfig({
   output: "static",
   integrations: [sitemap()],
   markdown: {
-    // Near-black and mostly monochrome, with a warm accent that sits close to the site's gold
     shikiConfig: { theme: "vesper" },
   },
   vite: {

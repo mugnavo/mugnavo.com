@@ -28,11 +28,11 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
     "@fontsource-variable/archivo": "5.3.1",
-    "@lucide/astro": "1.94.0",
+    "@lucide/astro": "1.95.0",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "@takumi-rs/core": "2.23.2",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "simple-icons": "16.41.0",
     "tailwindcss": "4.3.5"
   },
@@ -41,8 +41,8 @@
     "@astrojs/compiler-rs": "0.6.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
-    "lint-staged": "17.7.0",
-    "oxfmt": "0.83.0",
+    "lint-staged": "17.7.1",
+    "oxfmt": "0.84.0",
     "schema-dts": "2.1.0",
     "typescript": "6.0.3"
   },

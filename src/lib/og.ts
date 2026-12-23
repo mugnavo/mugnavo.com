@@ -30,9 +30,7 @@ const PAD = 72;
 
 interface OgImageOptions {
   title: string;
-  /** Section shown beside the wordmark, like "Blog" */
   section?: string;
-  /** Short detail in the top-right corner, like a post date */
   meta?: string;
 }
 
@@ -41,7 +39,6 @@ let renderer: Promise<Renderer> | undefined;
 function getRenderer() {
   renderer ??= (async () => {
     const instance = new Renderer();
-    // One variable file carries both the weight and width axes the site's type relies on
     const fontPath = createRequire(import.meta.url).resolve(
       "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2",
     );
@@ -64,7 +61,6 @@ function escapeHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-/** Long titles step down so they stay within three lines beside the drawing. */
 function titleSize(title: string) {
   if (title.length <= 32) return 84;
   if (title.length <= 52) return 66;
@@ -72,10 +68,6 @@ function titleSize(title: string) {
   return 46;
 }
 
-/**
- * The hero's construction drawing, laid out in image pixels: full-bleed guides through the mark's
- * edges, its fillet circles, the traced outline, and a short gold run along it.
- */
 function drawing({ x, y, scale, quiet }: { x: number; y: number; scale: number; quiet: boolean }) {
   const px = 1 / scale; // one image pixel in mark units
   const line = (x1: number, y1: number, x2: number, y2: number, stroke = GUIDE) =>
@@ -91,7 +83,6 @@ function drawing({ x, y, scale, quiet }: { x: number; y: number; scale: number; 
       ([cx, cy, r]) =>
         `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${GUIDE}" stroke-width="${px}" />`,
     ),
-    // Overall dimensions, as on the hero
     line(MARK_LEFT, -4, MARK_RIGHT, -4, GUIDE_STRONG),
     line(MARK_LEFT, -4.7, MARK_LEFT, -3.3, GUIDE_STRONG),
     line(MARK_RIGHT, -4.7, MARK_RIGHT, -3.3, GUIDE_STRONG),
